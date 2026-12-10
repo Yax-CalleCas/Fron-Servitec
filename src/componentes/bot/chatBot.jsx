@@ -5,7 +5,7 @@ import "./chatBot.css";
 
 /* ============================================================
    Chatbot de SERVITEC
-   - Conversa con el backend (Gemini + datos reales).
+   - Conversa con el backend (DeepSeek + datos reales).
    - Historial persistente por usuario (JWT).
    - Muestra recomendaciones como tarjetas.
    ============================================================ */
@@ -63,8 +63,10 @@ const Chatbot = () => {
         setMensajes(
           historial.map((m) => ({
             id: m.id ?? `${m.rol}-${m.creadoEn ?? Date.now()}`,
+            mensajeId: m.id ?? null,
             role: normalizarRol(m.rol),
             text: m.contenido ?? "",
+            feedback: m.feedback ?? null,
             recomendaciones: [],
           })),
         );
@@ -136,8 +138,10 @@ const Chatbot = () => {
         ...prev,
         {
           id: `b-${marca}`,
+          mensajeId: data?.mensajeId ?? null,
           role: "bot",
           text: data?.respuesta || "No obtuve respuesta del asistente.",
+          feedback: null,
           recomendaciones: Array.isArray(data?.recomendaciones)
             ? data.recomendaciones
             : [],
@@ -179,6 +183,21 @@ const Chatbot = () => {
       // Si falla el backend, igual se limpia la vista local.
     }
     setMensajes([crearInicial()]);
+  };
+
+  // Valoración de la respuesta del bot (1 = útil, -1 = no útil).
+  const enviarFeedback = async (msg, valor) => {
+    if (!msg?.mensajeId || msg.feedback === valor) return;
+    setMensajes((prev) =>
+      prev.map((m) => (m.id === msg.id ? { ...m, feedback: valor } : m)),
+    );
+    try {
+      await api.post("/api/chat/feedback", { mensajeId: msg.mensajeId, valor });
+    } catch {
+      setMensajes((prev) =>
+        prev.map((m) => (m.id === msg.id ? { ...m, feedback: null } : m)),
+      );
+    }
   };
 
   // Si hay recomendaciones, las viñetas del texto se muestran como tarjetas.
@@ -291,6 +310,41 @@ const Chatbot = () => {
                         </div>
                       )}
                   </div>
+                  {msg.role === "bot" && msg.mensajeId && (
+                    <div className="chatbot-mensaje__feedback">
+                      <button
+                        type="button"
+                        className={
+                          msg.feedback === 1
+                            ? "chatbot-feedback__boton chatbot-feedback__boton--activo"
+                            : "chatbot-feedback__boton"
+                        }
+                        onClick={() => enviarFeedback(msg, 1)}
+                        aria-label="Respuesta útil"
+                        title="Respuesta útil"
+                      >
+                        👍
+                      </button>
+                      <button
+                        type="button"
+                        className={
+                          msg.feedback === -1
+                            ? "chatbot-feedback__boton chatbot-feedback__boton--activo"
+                            : "chatbot-feedback__boton"
+                        }
+                        onClick={() => enviarFeedback(msg, -1)}
+                        aria-label="Respuesta no útil"
+                        title="Respuesta no útil"
+                      >
+                        👎
+                      </button>
+                      {msg.feedback ? (
+                        <span className="chatbot-feedback__texto">
+                          Gracias por tu opinión
+                        </span>
+                      ) : null}
+                    </div>
+                  )}
                 </div>
               ))}
 

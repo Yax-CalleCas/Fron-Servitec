@@ -233,6 +233,45 @@
   margin-top: 0.35rem;
 }
 
+/* Feedback de la respuesta */
+.chatbot-mensaje__feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-left: 0.15rem;
+}
+
+.chatbot-feedback__boton {
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 999px;
+  background: var(--color-surface, #fff);
+  color: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.chatbot-feedback__boton:hover {
+  border-color: var(--color-primary, #1d4ed8);
+  transform: translateY(-1px);
+}
+
+.chatbot-feedback__boton--activo {
+  border-color: var(--color-primary, #1d4ed8);
+  background: var(--color-primary-soft, #dbeafe);
+}
+
+.chatbot-feedback__texto {
+  font-size: 0.68rem;
+  color: var(--color-text-muted, #94a3b8);
+}
+
 /* Indicador de escritura */
 .chatbot-mensaje__burbuja--escribiendo {
   display: inline-flex;
