@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import Table, { TableHeader, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import Table, { TableHeader, TableBody, TableCell, TableRow } from "@/components/ui/Table";
 
 export default function Users() {
   const [users, setUsers] = useState([]);
