@@ -1,0 +1,109 @@
+/* ============================================================
+   SERVITEC — Mis Citas rediseñado
+   ============================================================ */
+
+.mis-citas {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.mis-citas-header {
+  padding: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background-color: #f8fafc;
+}
+
+.mis-citas-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.mis-citas-table {
+  overflow-x: auto;
+}
+
+.mis-citas-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.mis-citas-tabla th,
+.mis-citas-tabla td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.mis-citas-tabla th {
+  background-color: #f1f5f9;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mis-citas-tabla tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.mis-citas-row {
+  transition: background-color var(--transition-base);
+}
+
+.mis-citas-td {
+  color: var(--color-text-primary);
+}
+
+.mis-citas-td-desc {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.mis-citas-td-actions {
+  white-space: nowrap;
+}
+
+.mis-citas-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  background-color: #f8fafc;
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.mis-citas-vacio-icon {
+  font-size: 2.5rem;
+}
+
+.mis-citas-vacio-text {
+  margin: 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mis-citas-tabla {
+    font-size: var(--font-size-sm);
+  }
+
+  .mis-citas-tabla th,
+  .mis-citas-tabla td {
+    padding: var(--space-2) var(--space-3);
+  }
+}
